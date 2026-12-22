@@ -1,0 +1,146 @@
+# Times, values and messages can be changed. Then run: /ap reload
+phase:
+  timezone: Europe/Berlin
+  # Several windows per day are possible. "22:00-01:00" crosses midnight. [] = no phase.
+  schedule:
+    monday: ["20:00-20:30"]
+    tuesday: ["20:00-20:30"]
+    wednesday: ["20:00-20:30"]
+    thursday: ["20:00-20:30"]
+    friday: ["19:00-21:00"]
+    saturday: ["19:00-21:00"]
+    sunday: ["19:00-21:00"]
+  warn-minutes-before: [10, 5, 1]
+
+world:
+  shulker-respawn-minutes: 30   # in End cities, 0 = off
+
+portable-stable:
+  enabled: true                 # needs a restart
+
+claims:
+  block-during-phase: true   # no claiming or vault deposits during the phase
+  worlds: [world, world_nether]
+  cost-material: DIAMOND
+  cost-per-chunk: 4
+  refund-per-chunk: 4
+  max-chunks: 350        # per player and world
+  max-regions: 4         # per player and world
+  expire-days: 22        # 0 = never
+  reserve-radius: 3      # 0 = off
+  spawn-protection-radius-chunks: 5
+
+protection:
+  logout-surface-hours: 2       # 0 = off
+  explosions-break-claims-outside-phase: false
+  explosion-block-chance-in-phase: 0.4
+  door-explosion-block-chance-in-phase: 0.9
+  mine-seconds: 8           # foreign claims during the phase, 0 = off
+  admin-bypass: false             # true = ops ignore claim protection
+  attacker-forbidden-place: [OBSIDIAN, CRYING_OBSIDIAN, PISTON, STICKY_PISTON]
+  alert-chance: 0.1
+  alert-glow-seconds: 5
+
+pvp:
+  disable-totems: true
+  disable-mace: true
+  disable-elytra: true
+  crystal-damage-multiplier: 0.3
+  anchor-damage-multiplier: 0.3   # applies to all block explosions
+  max-spear-damage: 10.0          # 0 = no limit
+  max-tnt-minecart-damage: 12.0
+  riptide-cooldown-seconds: 5
+
+combat:
+  tag-seconds: 15
+  npc-seconds: 30                 # 0 = no logout NPC
+  blocked-commands: [home, claim, unclaim]
+
+travel:
+  home-delay-seconds: 30
+  home-glow-seconds: 5
+  stasis-delay-seconds: 15        # 0 = vanilla
+  stasis-min-pearl-age-seconds: 5 # older pearls count as stasis
+  nether-one-to-one: true
+  overworld: world
+  nether: world_nether
+  player-minecart-blocks-per-second: 24
+  horse-armor-reduction:
+    LEATHER_HORSE_ARMOR: 0.70
+    COPPER_HORSE_ARMOR: 0.73
+    IRON_HORSE_ARMOR: 0.75
+    GOLDEN_HORSE_ARMOR: 0.80
+    DIAMOND_HORSE_ARMOR: 0.85
+    NETHERITE_HORSE_ARMOR: 0.90
+
+raid-log:
+  enabled: true
+
+discord:
+  alert-cooldown-seconds: 120   # per player and region
+  message: "Raid alert! Your claim {region} is being raided."
+
+trade:
+  max-listings: 10
+  services: [miner, excavator, lumberjack, farmer, fisherman, blacksmith, enchanter, brewer, librarian,
+    builder, architect, interior-designer, terraformer, landscaper, road-builder, bridge-builder,
+    redstone-engineer, engineer, demolitionist, merchant, transporter, cartographer, guide, explorer,
+    scout, spy, detective, guard, security, bodyguard, defender, pvper, mercenary, raider, assassin,
+    bounty-hunter, strategist, diplomat, recruiter, event-host, entertainer, musician, comedian]
+
+chat:
+  local: true
+  radius: 120
+
+raid-protection:
+  enabled: true
+  world: world
+  min-chunks: 24
+  cost-per-chunk: 1
+  min-cost: 24
+  final-stand-return-seconds: 5
+  final-stand-reset-seconds: 60
+  netherite-value: 4        # one netherite ingot counts as this many diamonds
+  min-y: 50
+  occupy-seconds: 120
+  interrupt-seconds: 5
+  allowed-attacker-place: [COBWEB, SCAFFOLDING, LADDER, WATER]
+
+messages:
+  final-stand: "&6Final Stand in {region}!"
+  bar-final-stand: "&eFinal Stand: eliminate the defenders"
+  stable-not-yours: "&cYou can only store your own tamed, unleashed horse."
+  stable-no-space: "&cThere is no room for the horse here."
+  locked-in-phase: "&cYou can't do that during AnarchyPhase."
+  bar-defend: "{region} under attack at {x} {z}: &f{percent}%"
+  bar-defend-main: "&eMAIN CHUNK of {region} at {x} {z}: &f{percent}%"
+  prefix: "&8[&cAP&8] &7"
+  phase-start: "&c&lAnarchyPhase has started!"
+  phase-end: "&a&lAnarchyPhase is over."
+  phase-warn: "&eAnarchyPhase starts in {minutes} minute(s)."
+  protected: "&cThis area is claimed."
+  combat: "&cYou can't do that in combat."
+  tagged: "&cYou are now in combat!"
+  claimed: "Chunk claimed: &f{region}"
+  unclaimed: "Chunk unclaimed."
+  cannot-claim: "&cYou can't claim here."
+  limit: "&cClaim limit reached."
+  no-money: "&cYou are missing {amount} {material}."
+  enter-region: "&fEntering Region &a{region}"
+  leave-region: "&7Leaving Region {region}"
+  enter-region-area: "&fEntering Region &a{region} &f(&e{area}&f)"
+  enter-area: "&fEntering Area &e{area}"
+  leave-area: "&7Leaving Area {area}"
+  alert: "&cRaid alert in {region}!"
+  no-home: "&cYou don't have a valid bed."
+  countdown: "{type} teleport in &f{seconds}s"
+  countdown-paused: "{type} teleport &cpaused (combat) &f{seconds}s"
+  teleported: "Teleported."
+  raid-on: "&cRaider mode enabled."
+  raid-off: "Raider mode disabled."
+  bar-claiming: "Claiming chunk: &f{percent}%"
+  bar-main: "Raiding main chunk: &f{percent}%"
+  bar-occupied: "&aChunk occupied: 100%"
+  occupied: "&aChunk occupied."
+  captured: "&6{region} has been captured!"
+  no-permission: "&cYou don't have permission."

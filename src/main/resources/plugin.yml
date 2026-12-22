@@ -1,0 +1,31 @@
+name: AnarchyPhase
+version: 1.0.0
+main: dev.anarchyphase.AnarchyPhasePlugin
+api-version: '1.21'
+folia-supported: true
+commands:
+  ap: {description: Admin and status}
+  claim: {description: Manage claims}
+  unclaim: {description: Unclaim chunk}
+  trust: {description: Trust a player}
+  untrust: {description: Remove trust}
+  promote: {description: Promote}
+  demote: {description: Demote}
+  raid: {description: Raider mode}
+  home: {description: Teleport to bed}
+  msg: {description: Private message}
+  r: {description: Reply}
+  area: {description: Private areas}
+  trade: {description: Trade listings, aliases: [t]}
+  sell: {description: Sell an item}
+  order: {description: Order an item}
+  service: {description: Offer services}
+  raidlog: {description: Raid log (admins)}
+  admin: {description: Configuration menu}
+  discord: {description: Link Discord for raid alerts}
+  region: {description: Transfer or leave a region}
+  accept: {description: Accept a transfer}
+  deny: {description: Decline a transfer}
+  borders: {description: Show claim borders}
+permissions:
+  anarchyphase.admin: {default: op}
